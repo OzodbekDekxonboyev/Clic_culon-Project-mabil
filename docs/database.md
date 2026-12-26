@@ -2,8 +2,8 @@
 
 ## Umumiy qoidalar
 
-- PostgreSQL; schema o‘zgarishlari Flyway migration bilan, ORM auto-DDL production’da o‘chirilgan.
-- Primary key’lar UUID; vaqt ustunlari `timestamptz` (UTC instant); currency `CHAR(3)` va MVP’da `UZS`.
+- PostgreSQL; ATTO jadvallari alohida `atto` sxemasida yuritiladi (`public` sxemasidagi mavjud jadvallarga tegilmaydi). Dev/test’da Flyway sxemani yaratadi; production’da `atto` sxemasi deploy’dan oldin DB administratori tomonidan yaratiladi. Schema o‘zgarishlari Flyway migration bilan, ORM auto-DDL production’da o‘chirilgan.
+- Primary key’lar UUID; vaqt ustunlari `timestamptz` (UTC instant); currency `VARCHAR(3)` va MVP’da `UZS`.
 - Pul `NUMERIC(19,2)`; check orqali qiymat butun so‘m ekanligi talab qilinadi. Java `BigDecimal`; fractional so‘m rad etiladi, rounding yo‘q.
 - Entity’lar API’da bevosita chiqarilmaydi. Tarixiy moliyaviy yozuvlar hard-delete qilinmaydi.
 - Quyidagi model target schema. Constraint nomlari tavsiya; migration’da aynan shu invariantlar saqlansin.
@@ -48,7 +48,7 @@ Index: UNIQUE `phone_normalized`; `(role, status)` admin/user ro‘yxatlari uchu
 | `id` | `UUID` | Yo‘q | PK |
 | `user_id` | `UUID` | Yo‘q | FK → `users.id`, ON DELETE RESTRICT, UNIQUE (user-wallet 1:1) |
 | `balance` | `NUMERIC(19,2)` | Yo‘q | Default `0.00`; CHECK `balance >= 0` va `balance = trunc(balance, 0)` |
-| `currency` | `CHAR(3)` | Yo‘q | Default `UZS`; CHECK `currency = 'UZS'` MVP’da |
+| `currency` | `VARCHAR(3)` | Yo‘q | Default `UZS`; CHECK `currency = 'UZS'` MVP’da; Java `String` mapping’i bilan mos |
 | `version` | `BIGINT` | Yo‘q | Default `0`; optimistic lock/observability |
 | `created_at` | `TIMESTAMPTZ` | Yo‘q | Default `CURRENT_TIMESTAMP` |
 | `updated_at` | `TIMESTAMPTZ` | Yo‘q | UTC |
@@ -94,7 +94,7 @@ Index: UNIQUE `terminal_code`; `(status, transport_type)`.
 | `name` | `VARCHAR(120)` | Yo‘q | Bo‘sh emas |
 | `transport_type` | `VARCHAR(20)` | Yo‘q | CHECK: `BUS`, `METRO` |
 | `amount` | `NUMERIC(19,2)` | Yo‘q | CHECK `amount > 0` va `amount = trunc(amount, 0)` |
-| `currency` | `CHAR(3)` | Yo‘q | Default/check `UZS` |
+| `currency` | `VARCHAR(3)` | Yo‘q | Default/check `UZS` |
 | `effective_from` | `TIMESTAMPTZ` | Yo‘q | Amal boshlanishi, inclusive |
 | `effective_to` | `TIMESTAMPTZ` | Ha | Amal tugashi, exclusive; null — chegarasiz |
 | `status` | `VARCHAR(20)` | Yo‘q | CHECK: `ACTIVE`, `INACTIVE`; default `ACTIVE` |
@@ -119,7 +119,7 @@ CHECK: `effective_to IS NULL OR effective_to > effective_from`. Index `(transpor
 | `type` | `VARCHAR(30)` | Yo‘q | CHECK: `TOP_UP`, `TRANSPORT_PAYMENT`, `REFUND` |
 | `status` | `VARCHAR(20)` | Yo‘q | CHECK: `PENDING`, `SUCCESS`, `FAILED`, `REVERSED` |
 | `amount` | `NUMERIC(19,2)` | Yo‘q | Musbat, butun UZS; CHECK `amount > 0` va trunc check |
-| `currency` | `CHAR(3)` | Yo‘q | CHECK `UZS` MVP’da |
+| `currency` | `VARCHAR(3)` | Yo‘q | CHECK `UZS` MVP’da |
 | `balance_before` | `NUMERIC(19,2)` | Ha | Muvaffaqiyatli yozuv uchun non-null, >= 0 |
 | `balance_after` | `NUMERIC(19,2)` | Ha | Muvaffaqiyatli yozuv uchun non-null, >= 0 |
 | `mode` | `VARCHAR(20)` | Yo‘q | CHECK: MVP’da faqat `TEST` |
