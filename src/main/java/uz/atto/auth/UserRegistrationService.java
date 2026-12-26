@@ -15,8 +15,8 @@ import java.nio.charset.StandardCharsets;
 
 @Service
 public class UserRegistrationService {
-    private static final int BCRYPT_MAX_BYTES = 72;
 
+    private static final int BCRYPT_MAX_BYTES = 72;
     private final UserRepository userRepository;
     private final WalletRepository walletRepository;
     private final PasswordEncoder passwordEncoder;
