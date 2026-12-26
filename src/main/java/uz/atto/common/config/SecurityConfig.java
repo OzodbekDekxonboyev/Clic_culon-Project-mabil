@@ -77,6 +77,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(authorize -> authorize
                         .requestMatchers("/api/v1/csrf", "/api/v1/auth/register", "/api/v1/auth/login").permitAll()
                         .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/api/v1/wallet/**", "/api/v1/cards/**", "/api/v1/terminals/**", "/api/v1/payments/**", "/api/v1/transactions/**").hasRole("PASSENGER")
                         .requestMatchers("/api/v1/**").authenticated()
                         .requestMatchers("/", "/index.html", "/*.html", "/css/**", "/js/**", "/images/**", "/favicon.ico").permitAll()
                         .anyRequest().permitAll())

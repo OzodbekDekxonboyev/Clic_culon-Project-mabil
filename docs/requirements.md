@@ -6,9 +6,9 @@ ATTO yo‘lovchi oqimining kengaytiriladigan texnik loyihasini hujjatlashtirish 
 
 ## Hozirgi holat va cheklovlar
 
-- Repository hozircha IntelliJ starteri: Maven konfiguratsiyasi va `demo.uz.Main` mavjud. Mavjud `pom.xml` compiler source/target qiymatlari 27 qilib belgilangan; Spring Boot ilovasiga o‘tishda rejalashtirilgan mos LTS — Java 21.
-- `atto_kirish.html`, `atto_asosiy.html` va `atto_admin_panel.html` repository’da yo‘q. Shu sababli bu hujjat HTML fayllarining ranglari, shriftlari, responsive xatti-harakati, joylashuvi yoki aniq modal/formalarini tahlil qilgan deb da’vo qilmaydi.
-- Quyidagi UI funksiyalari foydalanuvchi bergan loyiha tavsifidan olingan. Asl HTML’lar taqdim etilgach, har bir sahifa va interaktiv element alohida inventarizatsiya qilinib, moslik tafsilotlari to‘ldiriladi.
+- Repository Spring Boot 4.2.1 / Java 21 target’li Maven modulli monolit; ilova entrypoint’i `uz.atto.AttoApplication`, `demo.uz.Main` faqat IntelliJ starter qoldig‘i.
+- Foydalanuvchi taqdim etgan Stitch ZIP nusxasi `src/main/resources/static/stitch_atto_static_web_frontend/` ichida saqlanadi; desktop va mobile HTML prototiplari wrapper sahifalar orqali yuklanadi. Asl ZIP va uning design HTML fayllari o‘zgartirilmaydi.
+- `atto_kirish.html`, `atto_asosiy.html` va `atto_admin_panel.html` Spring static entrypoint’laridir. Hozir auth, wallet/top-up, karta va tranzaksiya tarixi backendga ulangan; test terminali/to‘lov va admin API keyingi qadam.
 
 ## Qamrov
 
@@ -24,10 +24,9 @@ ATTO yo‘lovchi oqimining kengaytiriladigan texnik loyihasini hujjatlashtirish 
 
 ### MVP’dan tashqari
 
-- Admin panelning ishlaydigan CRUD/statistika oqimlari; ular maqsadli API va arxitekturada hujjatlashtiriladi.
+- Admin panelning ishlaydigan CRUD/statistika oqimlari; ular maqsadli API va arxitekturada hujjatlashtirilgan.
 - Haqiqiy bank/top-up provayderi, SMS, jismoniy validator/terminal, push xabarnoma va tashqi identifikatsiya.
 - Production deploy, sertifikatsiya, real pul bilan ishlash, refund operatsiyasining to‘liq operator jarayoni.
-- HTML’lar taqdim etilmaguncha ularning dizaynini saqlashga oid aniq audit va frontend moslashtirish.
 
 ## Rollar
 
@@ -83,7 +82,7 @@ ATTO yo‘lovchi oqimining kengaytiriladigan texnik loyihasini hujjatlashtirish 
 | Empty | Karta yoki tarix bo‘lmasa bo‘sh holat va ruxsat etilgan keyingi amal ko‘rsatilsin |
 | Server unavailable | API javob bermasa backend ma’lumoti demo qiymat bilan almashtirilmasin; qayta urinish taklif qilinsin |
 
-HTML prototiplari kelgach, har bir haqiqiy form/tugma/modal uchun ushbu holatlar va tegishli endpoint mosligi sahifalar kesimida qayd etiladi.
+Stitch prototiplari frontendning asosiy dizayn manbai. Ulangan amallarda loading/success/error/empty/server-unavailable holatlari JS orqali ko‘rsatiladi; payment va admin bo‘limlari endpointlari tayyor bo‘lguncha TEST yoki API ulanmagan deb aniq belgilanadi.
 
 ## Target admin dashboard metrikalari
 

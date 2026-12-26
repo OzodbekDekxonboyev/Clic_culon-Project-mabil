@@ -10,7 +10,7 @@ Uchta beriladigan HTML prototipining dizaynini saqlagan holda ATTO’ning kengay
 ### Qamrov
 - **Birinchi deliverable:** `atto_kirish.html`, `atto_asosiy.html`, `atto_admin_panel.html` tahlili; funksional talablar va biznes qoidalari; maqsadli arxitektura, ma’lumotlar bazasi/ER diagrammasi, API va xavfsizlik talablari; MVP chegarasi va bosqichlar.
 - **MVP implementatsiyasi:** ro‘yxatdan o‘tish va kirish, user bilan 0 so‘mlik wallet yaratish, transport kartasini qo‘shish/ko‘rish/bloklash, test balansini to‘ldirish, DB’dagi tarif asosida test transport to‘lovi, yangi balans va tranzaksiyalar tarixini ko‘rish.
-- Asl HTML fayllar repo’da hozir yo‘q; UI tahlili va dizaynni saqlash ular taqdim etilgach bajariladi.
+- Stitch ZIP’dagi desktop/mobile HTML prototiplari `src/main/resources/static/stitch_atto_static_web_frontend/` ichida; wrapper va integratsiya JS’lari ularning dizaynini saqlaydi.
 - Admin panel, terminal/tarif CRUD, to‘liq statistika, production deploy va tashqi provayderlar bilan integratsiya MVP implementatsiyasidan tashqarida; ular maqsadli tizim hujjatlarida keyingi bosqich sifatida ko‘rsatiladi.
 
 ### Qabul mezonlari
@@ -93,7 +93,7 @@ MVP chegarasi va maqsadli ATTO tizimi dizayn, ma’lumotlar modeli hamda API huj
 - Biznes qoidalari, role/ownership, timezone, test-only integratsiyalar, security checklist va ishlab chiqarish oldi ishlarini hujjatlashtirish.
 - Ishlaydigan MVP’ni passenger oqimi bilan chegaralab, admin/real integrations ishlarini keyingi bosqichga qoldirish.
 
-### * Step 2: Spring Boot, PostgreSQL va ro‘yxatdan o‘tish/kirish asosini yaratish
+### ✓ Step 2: Spring Boot, PostgreSQL va ro‘yxatdan o‘tish/kirish asosini yaratish
 Loyiha Spring Boot modulli monolit sifatida ishga tushadi va ro‘yxatdan o‘tgan passenger uchun DB’da wallet yaratiladi.
 - `pom.xml`ni Java 21 mos Spring Boot, Web, Data JPA, Security, Validation va Flyway dependency’lariga moslashtirish; `Main.java` starterini `AttoApplication` bilan almashtirish.
 - `uz.atto` domen paketlari, umumiy DTO/error handling va constructor injection qatlamlarini tashkil etish.
@@ -101,7 +101,7 @@ Loyiha Spring Boot modulli monolit sifatida ishga tushadi va ro‘yxatdan o‘tg
 - Session-cookie auth, CSRF, password hashing, telefon normalizatsiyasi va `/api/v1/auth/register`, `login`, `logout`, `users/me` oqimlarini amalga oshirish.
 - Login/ro‘yxatdan o‘tish HTML shakllarini berilgan dizaynga mos API bilan ulash; register, duplicate phone, unauthorized/ownership va DB integration testlarini qo‘shish.
 
-###   Step 3: Wallet va transport kartasi oqimini frontend bilan ulash
+### ✓ Step 3: Wallet va transport kartasi oqimini frontend bilan ulash
 Passenger wallet va transport kartalarini ko‘radi, karta boshqaradi hamda faqat test rejimida balansini to‘ldiradi.
 - `wallet`, `card`, `transaction` modullarida entity/repository/service/controller/DTO’larni ajratish; `BigDecimal` va pul formatini belgilash.
 - `transport_cards` va `transactions` Flyway migration’larini, karta ownership/status, main/reserve qoidalari va zarur unique constraint’larni qo‘shish.
@@ -109,7 +109,7 @@ Passenger wallet va transport kartalarini ko‘radi, karta boshqaradi hamda faqa
 - `atto_asosiy.html`ga wallet/card/transaction ko‘rinishlarini ulab, loading/success/error/empty/server-unavailable holatlarini qo‘shish; kerakli JS’ni `api.js`, `wallet.js`, `cards.js` kabi vazifaviy fayllarga ajratish.
 - Yangi karta, duplicate, egaga tegishlilik, bloklash va test top-up uchun unit/integration testlar qo‘shish.
 
-###   Step 4: Test transport to‘lovi va yakuniy passenger MVP’ni tayyorlash
+### * Step 4: Test transport to‘lovi va yakuniy passenger MVP’ni tayyorlash
 Passenger DB tarifidan foydalanib idempotent test payment qiladi va yangilangan balans hamda tranzaksiyani ko‘radi.
 - MVP uchun `terminals` va `tariffs` migration/model’larini hamda development/test muhitidagi aniq test terminal/tarif seed’ini qo‘shish; production’da demo seed bermaslik.
 - Payment service’da karta/terminal/tarif/balans tekshiruvini, wallet qatorini lock qilishni, `@Transactional` balans debit + tranzaksiya yozuvini va idempotency unique kalitini amalga oshirish.

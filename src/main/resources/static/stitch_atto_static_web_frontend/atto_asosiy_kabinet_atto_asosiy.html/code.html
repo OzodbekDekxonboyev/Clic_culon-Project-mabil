@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="uz"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTO — Yo‘lovchi kabineti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047A9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5ED7',
+        'light-on-primary-container': '#DAE2FF',
+        'light-secondary': '#00658D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#3DBEFF',
+        'light-on-secondary-container': '#004A69',
+        'light-tertiary': '#883100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B04100',
+        'light-on-tertiary-container': '#FFDCCF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DEE2F3',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C2C6D6',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B0C6FF',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#002C6F',
+        'dark-primary-container': '#0B5ED7',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#83CFFF',
+        'dark-on-secondary': '#00344B',
+        'dark-secondary-container': '#03A8E8',
+        'dark-on-secondary-container': '#003952',
+        'dark-tertiary': '#FFB597',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#B04100',
+        'dark-on-tertiary-container': '#FFDCCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0057CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="ef240d255274bf66===
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes attoSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes attoSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes attoSnowFall {
+      0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(18px, 105vh, 0); opacity: 0; }
+    }
+    .atto-enter { animation: attoSlideUp 300ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .atto-spin-slow { animation: attoSpinSlow 16s linear infinite; }
+    .atto-snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: #93C5FD;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: attoSnowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atto-enter, .atto-spin-slow { animation: none !important; }
+      .atto-snowflake { animation: none !important; display: none; }
+    }
+  ">
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes attoSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes attoSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes attoSnowFall {
+      0% { transform: translate3d(0, -102px, 0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(18px, 1075px, 0); opacity: 0; }
+    }
+    .atto-enter { animation: attoSlideUp 300ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .atto-spin-slow { animation: attoSpinSlow 16s linear infinite; }
+    .atto-snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: #93C5FD;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: attoSnowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atto-enter, .atto-spin-slow { animation: none !important; }
+      .atto-snowflake { animation: none !important; display: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-50" aria-hidden="true">
+    <span class="atto-snowflake w-2 h-2 left-[6%]" style="--dur:8s;--delay:-1s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[14%]" style="--dur:11s;--delay:-4s;"></span>
+    <span class="atto-snowflake w-2.5 h-2.5 left-[23%]" style="--dur:9.5s;--delay:-2s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[34%]" style="--dur:12s;--delay:-6s;"></span>
+    <span class="atto-snowflake w-2 h-2 left-[45%]" style="--dur:8.5s;--delay:-3s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[56%]" style="--dur:10.5s;--delay:-5s;"></span>
+    <span class="atto-snowflake w-2.5 h-2.5 left-[67%]" style="--dur:9s;--delay:-1.5s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[78%]" style="--dur:11.5s;--delay:-7s;"></span>
+    <span class="atto-snowflake w-2 h-2 left-[88%]" style="--dur:8.8s;--delay:-2.5s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[94%]" style="--dur:10s;--delay:-4.5s;"></span>
+  </div>
+  <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_transit</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md"><span class="relative inline-block">A<svg aria-hidden="true" viewBox="0 0 24 20" class="pointer-events-none absolute -top-3.5 -left-2 w-6 h-5 -rotate-12 overflow-visible"><path d="M3 14 C5 5, 13 2, 20 7 C17 10, 15 12, 16 14 Z" fill="#DC2626"></path><rect x="1.5" y="13" width="16" height="4" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"></rect><circle cx="20.5" cy="7.5" r="2.6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"></circle></svg></span>TTO Kabinet</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">Yo‘lovchi boshqaruv paneli · Yangi Yil 2027</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="hidden sm:inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span class="material-symbols-outlined text-label-lg atto-spin-slow" aria-hidden="true">ac_unit</span>
+          <span data-design-text-token="label-sm">Qishki mavsum</span>
+        </span>
+        <button id="refresh-profile-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-primary border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg hover:bg-light-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">refresh</span>
+          <span data-design-text-token="label-lg">Yangilash</span>
+        </button>
+
+        <button id="logout-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-sm font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-error">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Chiqish</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full max-w-5xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+    <!-- Profile Section (Live Backend: GET /api/v1/users/me) -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Yo‘lovchi profili
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Ma’lumotlar joriy sessiya orqali yuklanadi.
+          </p>
+        </div>
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-success-container text-on-success-container px-gutter-md py-gutter-xs font-label text-label-sm">
+          <span data-design-text-token="label-sm">Backend ulangan · /users/me</span>
+        </span>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md rounded-md bg-light-surface-container-low p-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Foydalanuvchi</span>
+          <span id="profile-fullname" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Sessiya kutilmoqda...</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Telefon raqami</span>
+          <span id="profile-phone" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">—</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rol va ID</span>
+          <span id="profile-role" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">—</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Navigation Tabs for MVP Modules -->
+    <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+      <div role="tablist" aria-label="Kabinet bo‘limlari" class="flex flex-wrap gap-gutter-sm">
+        <button role="tab" id="tab-wallet" type="button" aria-selected="true" aria-controls="panel-wallet" tabindex="0" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">account_balance_wallet</span>
+          <span data-design-text-token="label-lg">Hamyon</span>
+        </button>
+        <button role="tab" id="tab-cards" type="button" aria-selected="false" aria-controls="panel-cards" tabindex="-1" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+          <span data-design-text-token="label-lg">Kartalar</span>
+        </button>
+        <button role="tab" id="tab-payment" type="button" aria-selected="false" aria-controls="panel-payment" tabindex="-1" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-lg">Test to‘lov</span>
+        </button>
+        <button role="tab" id="tab-history" type="button" aria-selected="false" aria-controls="panel-history" tabindex="-1" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-lg">Tarix</span>
+        </button>
+      </div>
+
+      <!-- Panel: Hamyon & Test To‘ldirish -->
+      <section role="tabpanel" id="panel-wallet" aria-labelledby="tab-wallet" tabindex="0" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Hamyon balansi</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">GET /api/v1/wallet</p>
+            </div>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">API ulanmagan</span>
+          </header>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">— UZS</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Hamyon ma’lumoti hozircha mavjud emas. Endpoint qo‘shilgach real balans ko‘rsatiladi.
+            </p>
+          </div>
+          <footer class="flex justify-end">
+            <button type="button" disabled class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg opacity-50 cursor-not-allowed">
+              <span data-design-text-token="label-lg">Balansni yangilash (ulanmagan)</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Test balans to‘ldirish</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">TEST / SIMULYATSIYA · /wallet/top-ups</p>
+            </div>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">API ulanmagan</span>
+          </header>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Summa (UZS)</span>
+            <input type="number" disabled placeholder="Endpoint ulangach faollashadi" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-low px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface-variant">
+          </label>
+          <footer class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Haqiqiy bank to‘lovi emas</span>
+            <button type="button" disabled class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg opacity-50 cursor-not-allowed">
+              <span data-design-text-token="label-lg">Test to‘ldirish</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Panel: Transport Kartalari -->
+      <section role="tabpanel" id="panel-cards" aria-labelledby="tab-cards" tabindex="0" hidden>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Transport kartalari</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">GET/POST /api/v1/cards · PATCH /block · /unblock</p>
+            </div>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">API ulanmagan</span>
+          </header>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">credit_card_off</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Kartalar ro‘yxati bo‘sh. Backendda kartalar API’si hali implementatsiya qilinmagan.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel: Test Transport To‘lovi -->
+      <section role="tabpanel" id="panel-payment" aria-labelledby="tab-payment" tabindex="0" hidden>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Test transport to‘lovi (TEST / SIMULYATSIYA)</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">GET /api/v1/terminals · POST /api/v1/payments</p>
+            </div>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">API ulanmagan</span>
+          </header>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Terminal tanlash va transport to‘lovi simulyatsiyasi backend endpointlari qo‘shilgach ishga tushadi.
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel: Tranzaksiyalar Tarixi -->
+      <section role="tabpanel" id="panel-history" aria-labelledby="tab-history" tabindex="0" hidden>
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Tranzaksiyalar tarixi</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">GET /api/v1/transactions</p>
+            </div>
+            <span class="rounded-full bg-warning-container text-on-warning-container px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">API ulanmagan</span>
+          </header>
+          <div class="rounded-md bg-light-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">history</span>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Tranzaksiyalar mavjud emas. API ulangach bu yerda to‘ldirish va to‘lovlar tarixi ko‘rinadi.
+            </p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const panels = document.querySelectorAll('[role="tabpanel"]');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.tabIndex = active ? 0 : -1;
+            t.className = active
+              ? 'inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm font-label text-label-lg'
+              : 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant px-gutter-md py-gutter-sm font-label text-label-lg';
+          });
+          panels.forEach((p) => {
+            p.hidden = p.id !== tab.getAttribute('aria-controls');
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

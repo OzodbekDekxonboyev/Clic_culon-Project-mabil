@@ -33,3 +33,4 @@ server:
 app:
   security:
     bcrypt-strength: 12
+    card-fingerprint-secret: ${CARD_FINGERPRINT_SECRET:local-dev-only-card-fingerprint-secret}

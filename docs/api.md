@@ -19,23 +19,26 @@
 | `POST` | `/api/v1/auth/login` | Ommaviy | `{phone,password}` | `200 {user:{id,firstName,lastName,role},csrfToken,mode:"MVP"}`; session ID rotate va yangi CSRF token | `400`, `401` generic invalid credentials, `429` rate limit |
 | `POST` | `/api/v1/auth/logout` | Authenticated | Bo‘sh body; CSRF kerak | `204`; session invalidate | `401`, `403` CSRF |
 | `GET` | `/api/v1/users/me` | `PASSENGER`, `ADMIN` | Joriy profil | `200 UserSummary` | `401` |
-| `PATCH` | `/api/v1/users/me` | Authenticated | `{firstName?,lastName?}`; telefon/role o‘zgartirish bu endpoint’da yo‘q | `200 UserSummary` | `400`, `401`, `403` |
+| `PATCH` | `/api/v1/users/me` | Authenticated | `{firstName?,lastName?}`; telefon/role o‘zgartirish bu endpoint’da yo‘q | Target; hozir implementatsiya qilinmagan | `400`, `401`, `403` |
 
 `UserSummary`: `{id, firstName, lastName, phoneMasked, role}`. Public register hech qachon `ADMIN` rolini qabul qilmaydi.
 
 ## Passenger MVP endpointlari
 
+Hozirgi implementatsiya: `/wallet`, `/wallet/top-ups`, `/cards` (list/add/block/unblock/main) va `/transactions` ishlaydi. `GET /terminals` va `POST /payments` hali navbatdagi delivery bosqichida; admin jadvalidagi endpointlar target hujjatidir.
+
 | Method | URL | Rol | Vazifa / request | Success | Asosiy xatolar |
 |---|---|---|---|---|---|
 | `GET` | `/api/v1/wallet` | `PASSENGER` | Joriy wallet | `200 {id,balance:"0",currency:"UZS",updatedAt}` | `401`, `404` invariant buzilgan |
-| `POST` | `/api/v1/wallet/top-ups` | `PASSENGER` | `{amount:"10000"}`; summa server validatsiyasi; `Idempotency-Key` kerak | `201 TransactionSummary` va yangi balans, `mode:"TEST"` | `400`, `401`, `403`, `409` key/payload collision, `422` limit/validation |
+| `POST` | `/api/v1/wallet/top-ups` | `PASSENGER` | `{amount:"10000"}`; butun UZS, 1–1 000 000; server tekshiradi; `Idempotency-Key` kerak | `201 TransactionSummary` va yangi balans, `mode:"TEST"`; ayni key/payload replay’i avvalgi yozuvni qaytaradi | `400`, `401`, `403`, `409` key/payload collision, `422` limit/validation |
 | `GET` | `/api/v1/cards` | `PASSENGER` | Faqat joriy user kartalari | `200 {items:[CardSummary]}` | `401` |
-| `POST` | `/api/v1/cards` | `PASSENGER` | `{cardNumber, type:"MAIN"|"RESERVE"}`; user ID body’da yo‘q | `201 CardSummary` (raqam maskalangan) | `400`, `401`, `409` duplicate/card limit, `422` invalid card |
-| `PATCH` | `/api/v1/cards/{id}/block` | `PASSENGER` | Faqat o‘z kartasini bloklash | `200 CardSummary` | `401`, `403`/generic `404` foreign card, `404`, `409` invalid transition |
-| `PATCH` | `/api/v1/cards/{id}/unblock` | `PASSENGER` | Faqat o‘z `BLOCKED` kartasini faollashtirish | `200 CardSummary` | `401`, `403`/generic `404`, `404`, `409` |
+| `POST` | `/api/v1/cards` | `PASSENGER` | `{cardNumber, type:"MAIN"|"RESERVE"}`; user ID body’da yo‘q; birinchi karta avtomatik `MAIN` | `201 CardSummary` (faqat oxirgi 4 raqam ko‘rinadi; HMAC fingerprint saqlanadi) | `400`, `401`, `409` duplicate/ikkinchi main, `422` invalid card |
+| `PATCH` | `/api/v1/cards/{id}/block` | `PASSENGER` | Faqat o‘z kartasini bloklash | `200 CardSummary` | `401`, `404` foreign card, `409` invalid transition |
+| `PATCH` | `/api/v1/cards/{id}/unblock` | `PASSENGER` | Faqat o‘z `BLOCKED` kartasini faollashtirish | `200 CardSummary` | `401`, `404` foreign card, `409` |
+| `PATCH` | `/api/v1/cards/{id}/main` | `PASSENGER` | O‘zining faol kartasini asosiy qilib belgilaydi; oldingi `MAIN` `RESERVE` bo‘ladi | `200 CardSummary` | `401`, `404`, `409` status/rule conflict |
 | `GET` | `/api/v1/terminals` | `PASSENGER` | Test terminal tanlash uchun faqat aktiv, test rejimidagi variantlar | `200 {items:[{id,name,transportType,mode:"TEST"}]}` | `401`, `503` seed yo‘q |
 | `POST` | `/api/v1/payments` | `PASSENGER` | `{cardId,terminalId}`; tarif/summa client’dan olinmaydi; `Idempotency-Key` kerak | `201 PaymentSummary` + yangi wallet; `mode:"TEST"` | `400`, `401`, `403`/generic `404`, `409` idempotency, `422` card/terminal/tariff/balance invalid |
-| `GET` | `/api/v1/transactions` | `PASSENGER` | O‘z tarixi; `page,size,type?,status?,from?,to?` | `200 Page<TransactionSummary>` | `400` filter, `401` |
+| `GET` | `/api/v1/transactions` | `PASSENGER` | O‘z tarixi; hozir `page,size` pagination, type/date filter keyin | `200 Page<TransactionSummary>` | `401`, `422` invalid pagination |
 
 `CardSummary`: `{id, maskedNumber:"•••• 1234", status, type, createdAt}`. `TransactionSummary`: `{id,type,status,amount,currency,balanceBefore?,balanceAfter?,occurredAt,mode,card?,terminal?,failureCode?}`. Pul JSON’da string; float/double emas.
 

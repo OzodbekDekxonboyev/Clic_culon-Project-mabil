@@ -61,8 +61,8 @@ Index: UNIQUE `user_id`. Payment/top-up uchun wallet row lock qilinadi; balance 
 |---|---|---:|---|
 | `id` | `UUID` | Yo‘q | PK |
 | `user_id` | `UUID` | Yo‘q | FK → `users.id`, ON DELETE RESTRICT |
-| `card_number_fingerprint` | `CHAR(64)` | Yo‘q | Normallashtirilgan raqamdan secret HMAC; UNIQUE; xom raqamni saqlamaslik afzal |
-| `card_last4` | `CHAR(4)` | Yo‘q | UI’da maskalangan ko‘rsatish uchun |
+| `card_number_fingerprint` | `VARCHAR(64)` | Yo‘q | Normallashtirilgan raqamdan secret HMAC; UNIQUE; xom raqamni saqlamaslik afzal; Java `String` mapping’iga mos |
+| `card_last4` | `VARCHAR(4)` | Yo‘q | UI’da maskalangan ko‘rsatish uchun; Java `String` mapping’iga mos |
 | `status` | `VARCHAR(20)` | Yo‘q | CHECK: `ACTIVE`, `BLOCKED`, `EXPIRED`; default `ACTIVE` |
 | `type` | `VARCHAR(20)` | Yo‘q | CHECK: `MAIN`, `RESERVE` |
 | `created_at` | `TIMESTAMPTZ` | Yo‘q | Default `CURRENT_TIMESTAMP` |
@@ -115,7 +115,7 @@ CHECK: `effective_to IS NULL OR effective_to > effective_from`. Index `(transpor
 | `tariff_id` | `UUID` | Ha | FK → `tariffs.id`; top-up’da null |
 | `original_transaction_id` | `UUID` | Ha | FK → `transactions.id`; refund/reversal bog‘lanishi |
 | `idempotency_key` | `VARCHAR(100)` | Yo‘q | Request replay’ini to‘sish; UNIQUE (`user_id`, `idempotency_key`) |
-| `request_fingerprint` | `CHAR(64)` | Yo‘q | Canonical payload HMAC/hash; kalit boshqa payload bilan ishlatilmasin |
+| `request_fingerprint` | `VARCHAR(64)` | Yo‘q | Canonical payload HMAC/hash; kalit boshqa payload bilan ishlatilmasin; Java `String` mapping’iga mos |
 | `type` | `VARCHAR(30)` | Yo‘q | CHECK: `TOP_UP`, `TRANSPORT_PAYMENT`, `REFUND` |
 | `status` | `VARCHAR(20)` | Yo‘q | CHECK: `PENDING`, `SUCCESS`, `FAILED`, `REVERSED` |
 | `amount` | `NUMERIC(19,2)` | Yo‘q | Musbat, butun UZS; CHECK `amount > 0` va trunc check |

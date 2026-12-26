@@ -25,10 +25,10 @@ Controller faqat HTTP/DTO chegarasini bajaradi; biznes qoidasi service/domain’
 |---|---|---|
 | `auth` | Register/login/logout, server session, authentication DTO | MVP |
 | `user` | Passenger profili, telefon normalizatsiyasi, role/status | MVP |
-| `wallet` | UZS balans, test top-up, wallet lock va pul qoidalari | MVP |
-| `card` | Transport kartasi, ownership, main/reserve va status | MVP |
+| `wallet` | UZS balans, test top-up, wallet lock va pul qoidalari | MVP implementatsiya qilindi |
+| `card` | Transport kartasi, ownership, main/reserve va status | MVP implementatsiya qilindi |
 | `payment` | Test terminal/tarif bilan atomar, idempotent debit | 4-bosqich |
-| `transaction` | Moliyaviy append-only tarix va query | 3–4-bosqich |
+| `transaction` | Moliyaviy append-only tarix va query | Top-up tarixi implementatsiya qilindi; transport payment keyingi bosqich |
 | `terminal`, `tariff` | Terminal holati, tarifning amal oralig‘i | Seed/query darajasida MVP; admin CRUD keyin |
 | `admin`, `statistics` | Ruxsatli boshqaruv, dashboard va aggregatlar | Hujjatlangan target; implementatsiya keyin |
 | `audit` | Muhim admin/security harakatlari uchun audit trail | Target; MVP’da maxfiy qiymatlarni loglamaslik shart |

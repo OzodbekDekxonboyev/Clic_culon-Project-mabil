@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="uz"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATTO Kirish — Mobil (iOS/Android)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0047A9',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0B5ED7',
+        'light-on-primary-container': '#DAE2FF',
+        'light-secondary': '#00658D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#3DBEFF',
+        'light-on-secondary-container': '#004A69',
+        'light-tertiary': '#883100',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B04100',
+        'light-on-tertiary-container': '#FFDCCF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DEE2F3',
+        'light-on-surface-variant': '#424654',
+        'light-outline': '#737785',
+        'light-outline-variant': '#C2C6D6',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#B0C6FF',
+        'dark-primary': '#B0C6FF',
+        'dark-on-primary': '#002C6F',
+        'dark-primary-container': '#0B5ED7',
+        'dark-on-primary-container': '#DAE2FF',
+        'dark-secondary': '#83CFFF',
+        'dark-on-secondary': '#00344B',
+        'dark-secondary-container': '#03A8E8',
+        'dark-on-secondary-container': '#003952',
+        'dark-tertiary': '#FFB597',
+        'dark-on-tertiary': '#591D00',
+        'dark-tertiary-container': '#B04100',
+        'dark-on-tertiary-container': '#FFDCCF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#424654',
+        'dark-on-surface-variant': '#C2C6D6',
+        'dark-outline': '#8C909F',
+        'dark-outline-variant': '#424654',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#0057CC',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="b0f60187d94c8a98===
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes attoSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes attoSnowDrift {
+      0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(110px) rotate(180deg); opacity: 0; }
+    }
+    @keyframes attoSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes attoSnowFall {
+      0% { transform: translate3d(0, -10vh, 0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(18px, 105vh, 0); opacity: 0; }
+    }
+    .atto-enter { animation: attoSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .atto-enter-delay { animation: attoSlideUp 380ms cubic-bezier(0.2, 0, 0, 1) 80ms both; }
+    .atto-snow { animation: attoSnowDrift 6s linear infinite; }
+    .atto-snow-2 { animation: attoSnowDrift 7.5s linear 2s infinite; }
+    .atto-snow-3 { animation: attoSnowDrift 5.5s linear 3.5s infinite; }
+    .atto-spin-slow { animation: attoSpinSlow 14s linear infinite; }
+    .atto-snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: #93C5FD;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: attoSnowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atto-enter, .atto-enter-delay, .atto-snow, .atto-snow-2, .atto-snow-3, .atto-spin-slow { animation: none !important; }
+      .atto-snowflake { animation: none !important; display: none; }
+    }
+  ">
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes attoSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes attoSnowDrift {
+      0% { transform: translateY(-12px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(110px) rotate(180deg); opacity: 0; }
+    }
+    @keyframes attoSpinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes attoSnowFall {
+      0% { transform: translate3d(0, -88px, 0); opacity: 0; }
+      10% { opacity: 0.85; }
+      90% { opacity: 0.85; }
+      100% { transform: translate3d(18px, 928px, 0); opacity: 0; }
+    }
+    .atto-enter { animation: attoSlideUp 320ms cubic-bezier(0.2, 0, 0, 1) both; }
+    .atto-enter-delay { animation: attoSlideUp 380ms cubic-bezier(0.2, 0, 0, 1) 80ms both; }
+    .atto-snow { animation: attoSnowDrift 6s linear infinite; }
+    .atto-snow-2 { animation: attoSnowDrift 7.5s linear 2s infinite; }
+    .atto-snow-3 { animation: attoSnowDrift 5.5s linear 3.5s infinite; }
+    .atto-spin-slow { animation: attoSpinSlow 14s linear infinite; }
+    .atto-snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 9999px;
+      background-color: #93C5FD;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+      animation: attoSnowFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .atto-enter, .atto-enter-delay, .atto-snow, .atto-snow-2, .atto-snow-3, .atto-spin-slow { animation: none !important; }
+      .atto-snowflake { animation: none !important; display: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="fixed inset-0 overflow-hidden pointer-events-none z-50" aria-hidden="true">
+    <span class="atto-snowflake w-2 h-2 left-[6%]" style="--dur:8s;--delay:-1s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[18%]" style="--dur:11s;--delay:-4s;"></span>
+    <span class="atto-snowflake w-2.5 h-2.5 left-[31%]" style="--dur:9.5s;--delay:-2s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[44%]" style="--dur:12s;--delay:-6s;"></span>
+    <span class="atto-snowflake w-2 h-2 left-[58%]" style="--dur:8.5s;--delay:-3s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[72%]" style="--dur:10.5s;--delay:-5s;"></span>
+    <span class="atto-snowflake w-2.5 h-2.5 left-[84%]" style="--dur:9s;--delay:-1.5s;"></span>
+    <span class="atto-snowflake w-1.5 h-1.5 left-[93%]" style="--dur:11.5s;--delay:-7s;"></span>
+  </div>
+  <!-- Mobile Top App Bar (iOS / Android) -->
+  <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+    <div class="px-gutter-md pt-gutter-sm pb-gutter-xs flex items-center justify-between" aria-hidden="true">
+      <span class="font-mono text-mono-sm text-light-on-surface font-semibold">9:41</span>
+      <span class="w-24 h-5 rounded-full bg-light-on-surface"></span>
+      <div class="flex items-center gap-gutter-xs text-light-on-surface">
+        <span class="material-symbols-outlined text-label-lg">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-label-lg">wifi</span>
+        <span class="material-symbols-outlined text-label-lg">battery_full</span>
+      </div>
+    </div>
+    <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_transit</span>
+        </div>
+        <div>
+          <span class="font-headline text-title-md text-light-on-surface block" data-design-text-token="title-md"><span class="relative inline-block">A<svg aria-hidden="true" viewBox="0 0 24 20" class="pointer-events-none absolute -top-3.5 -left-2 w-6 h-5 -rotate-12 overflow-visible"><path d="M3 14 C5 5, 13 2, 20 7 C17 10, 15 12, 16 14 Z" fill="#DC2626"></path><rect x="1.5" y="13" width="16" height="4" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"></rect><circle cx="20.5" cy="7.5" r="2.6" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.8"></circle></svg></span>TTO</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant block" data-design-text-token="label-sm">iPhone (iOS) · Android</span>
+        </div>
+      </div>
+      <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary px-gutter-sm py-gutter-xs font-label text-label-sm">
+        <span class="material-symbols-outlined text-label-lg atto-spin-slow" aria-hidden="true">ac_unit</span>
+        <span data-design-text-token="label-sm">Yangi Yil 2027</span>
+      </span>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+    <!-- Festive Winter Transit Hero Strip -->
+    <section class="relative overflow-hidden rounded-lg bg-light-primary text-light-on-primary p-gutter-lg atto-enter">
+      <span class="material-symbols-outlined absolute right-6 top-2 text-title-md text-light-on-primary-container pointer-events-none atto-snow" aria-hidden="true">ac_unit</span>
+      <span class="material-symbols-outlined absolute right-20 top-0 text-label-lg text-light-on-primary-container pointer-events-none atto-snow-2" aria-hidden="true">ac_unit</span>
+      <span class="material-symbols-outlined absolute left-1/2 top-1 text-label-sm text-light-on-primary-container pointer-events-none atto-snow-3" aria-hidden="true">auto_awesome</span>
+
+      <div class="relative flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-light-on-primary-container" data-design-text-token="label-sm">Bayramona yo‘lovchi kabineti</span>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-primary text-balance" data-design-text-token="headline-lg-mobile">
+          Yangi Yilingiz bilan!
+        </h1>
+        <p class="font-body text-body-md text-light-on-primary-container text-pretty" data-design-text-token="body-md">
+          Telefon raqamingiz orqali tizimga kiring yoki yangi hisob oching.
+        </p>
+      </div>
+    </section>
+
+    <!-- Auth Card -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md atto-enter-delay">
+      <div id="m-auth-alert" role="alert" aria-live="polite" hidden class="rounded-md p-gutter-sm flex items-start gap-gutter-sm bg-light-error-container text-light-on-error-container">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+        <span id="m-auth-alert-text" class="font-body text-body-md" data-design-text-token="body-md"></span>
+      </div>
+
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md">
+        <div role="tablist" aria-label="Kirish va ro‘yxatdan o‘tish" class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container-low p-gutter-xs border border-light-outline-variant">
+          <button role="tab" id="m-tab-login" type="button" aria-selected="true" aria-controls="m-panel-login" tabindex="0" class="rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Kirish</span>
+          </button>
+          <button role="tab" id="m-tab-register" type="button" aria-selected="false" aria-controls="m-panel-register" tabindex="-1" class="rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Ro‘yxatdan o‘tish</span>
+          </button>
+        </div>
+
+        <div role="tabpanel" id="m-panel-login" aria-labelledby="m-tab-login" tabindex="0">
+          <form id="m-login-form" class="flex flex-col gap-gutter-md" novalidate>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Telefon raqami</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md pointer-events-none" aria-hidden="true">phone_iphone</span>
+                <input type="tel" inputmode="tel" autocomplete="tel" placeholder="+998901234567" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+              </div>
+            </label>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Parol</span>
+              <div class="relative flex items-center">
+                <input id="m-login-password" type="password" autocomplete="current-password" placeholder="Parolingizni kiriting" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-gutter-md pr-12 py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+                <button type="button" data-toggle-password="m-login-password" aria-label="Parolni ko‘rsatish" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-transform duration-state-change ease-state-change active:scale-95 hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Tizimga kirish</span>
+            </button>
+          </form>
+        </div>
+
+        <div role="tabpanel" id="m-panel-register" aria-labelledby="m-tab-register" tabindex="0" hidden>
+          <form id="m-register-form" class="flex flex-col gap-gutter-md" novalidate>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ism</span>
+              <input type="text" placeholder="Azizbek" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Familiya</span>
+              <input type="text" placeholder="Karimov" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+            </label>
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Telefon raqami</span>
+              <input type="tel" inputmode="tel" placeholder="+998901234567" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Parol (12–72 belgi)</span>
+              <input type="password" placeholder="Kamida 12 ta belgi" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Parolni tasdiqlash</span>
+              <input type="password" placeholder="Parolni qayta kiriting" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant">
+            </label>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container">
+              <span data-design-text-token="label-lg">Hisob yaratish</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container-low p-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">CSRF va same-origin himoya faol</span>
+        <span class="material-symbols-outlined text-light-primary text-title-md shrink-0" aria-hidden="true">verified_user</span>
+      </div>
+    </article>
+  </main>
+  <div class="w-full pb-gutter-sm pt-gutter-xs flex justify-center" aria-hidden="true">
+    <span class="w-32 h-1 rounded-full bg-light-outline-variant"></span>
+  </div>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('m-tab-login');
+      const tabRegister = document.getElementById('m-tab-register');
+      const panelLogin = document.getElementById('m-panel-login');
+      const panelRegister = document.getElementById('m-panel-register');
+      function switchTab(mode) {
+        const isLogin = mode === 'login';
+        tabLogin.setAttribute('aria-selected', String(isLogin));
+        tabRegister.setAttribute('aria-selected', String(!isLogin));
+        tabLogin.className = isLogin
+          ? 'rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        tabRegister.className = !isLogin
+          ? 'rounded-full bg-light-primary text-light-on-primary py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change'
+          : 'rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change';
+        panelLogin.hidden = !isLogin;
+        panelRegister.hidden = isLogin;
+      }
+      tabLogin.addEventListener('click', () => switchTab('login'));
+      tabRegister.addEventListener('click', () => switchTab('register'));
+      document.querySelectorAll('[data-toggle-password]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.getAttribute('data-toggle-password'));
+          if (!input) return;
+          const isPwd = input.type === 'password';
+          input.type = isPwd ? 'text' : 'password';
+          btn.querySelector('.material-symbols-outlined').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -71,8 +71,20 @@ public class Wallet {
         return balance;
     }
 
+    public void credit(BigDecimal amount) {
+        balance = balance.add(amount);
+    }
+
+    public void debit(BigDecimal amount) {
+        balance = balance.subtract(amount);
+    }
+
     public String getCurrency() {
         return currency;
+    }
+
+    public Instant getUpdatedAt() {
+        return updatedAt;
     }
 
     public long getVersion() {

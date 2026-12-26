@@ -5,6 +5,9 @@ spring:
     password: ${DB_PASSWORD}
   flyway:
     create-schemas: false
+app:
+  security:
+    card-fingerprint-secret: ${CARD_FINGERPRINT_SECRET}
 server:
   servlet:
     session:

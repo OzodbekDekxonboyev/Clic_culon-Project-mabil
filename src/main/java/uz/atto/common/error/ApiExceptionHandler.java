@@ -7,13 +7,19 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MissingRequestHeaderException;
+import org.springframework.web.method.annotation.HandlerMethodValidationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import uz.atto.card.DuplicateCardException;
 import uz.atto.auth.DuplicatePhoneException;
 import uz.atto.auth.InvalidPasswordException;
 import uz.atto.auth.InvalidPhoneException;
 import uz.atto.auth.PasswordMismatchException;
+import uz.atto.common.error.BusinessConflictException;
+import uz.atto.common.error.BusinessRuleException;
+import uz.atto.common.error.ResourceNotFoundException;
 
 import java.time.Instant;
 import java.util.List;
@@ -35,6 +41,11 @@ public class ApiExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiErrorResponse> handleMalformedJson(HttpServletRequest request) {
         return response(HttpStatus.BAD_REQUEST, "MALFORMED_REQUEST", "So‘rov formati noto‘g‘ri.", request, List.of());
+    }
+
+    @ExceptionHandler({MissingRequestHeaderException.class, HandlerMethodValidationException.class})
+    public ResponseEntity<ApiErrorResponse> handleInvalidRequest(HttpServletRequest request) {
+        return response(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "So‘rov ma’lumotlari noto‘g‘ri.", request, List.of());
     }
 
     @ExceptionHandler(DuplicatePhoneException.class)
@@ -63,6 +74,21 @@ public class ApiExceptionHandler {
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiErrorResponse> handleConflict(HttpServletRequest request) {
         return response(HttpStatus.CONFLICT, "RESOURCE_CONFLICT", "Ma’lumot mavjud qoidaga zid.", request, List.of());
+    }
+
+    @ExceptionHandler({BusinessConflictException.class, DuplicateCardException.class})
+    public ResponseEntity<ApiErrorResponse> handleBusinessConflict(RuntimeException exception, HttpServletRequest request) {
+        return response(HttpStatus.CONFLICT, "RESOURCE_CONFLICT", exception.getMessage(), request, List.of());
+    }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleNotFound(ResourceNotFoundException exception, HttpServletRequest request) {
+        return response(HttpStatus.NOT_FOUND, "RESOURCE_NOT_FOUND", exception.getMessage(), request, List.of());
+    }
+
+    @ExceptionHandler(BusinessRuleException.class)
+    public ResponseEntity<ApiErrorResponse> handleBusinessRule(BusinessRuleException exception, HttpServletRequest request) {
+        return response(HttpStatus.UNPROCESSABLE_ENTITY, "BUSINESS_RULE_VIOLATION", exception.getMessage(), request, List.of());
     }
 
     @ExceptionHandler(Exception.class)

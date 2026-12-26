@@ -1,0 +1,14 @@
+package uz.atto.transaction;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface TransactionRepository extends JpaRepository<TransactionRecord, UUID> {
+    Optional<TransactionRecord> findByUserIdAndIdempotencyKey(UUID userId, String idempotencyKey);
+
+    Page<TransactionRecord> findByUserIdOrderByOccurredAtDesc(UUID userId, Pageable pageable);
+}
