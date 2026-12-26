@@ -4,9 +4,9 @@ spring:
   profiles:
     default: dev
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/atto}
-    username: ${DB_USERNAME:atto}
-    password: ${DB_PASSWORD:atto_dev_only}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/db_attoproject_spring}
+    username: ${DB_USERNAME:db_spring_atto}
+    password: ${DB_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
