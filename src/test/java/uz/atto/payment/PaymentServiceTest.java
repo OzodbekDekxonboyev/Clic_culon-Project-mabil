@@ -134,9 +134,26 @@ class PaymentServiceTest {
         verify(transactionRepository, never()).saveAndFlush(any());
     }
 
+    @Test
+    void inactiveTerminalIsRejectedWithoutDebit() {
+        Wallet wallet = wallet("5000");
+        setupPayment(wallet, false, TerminalMode.TEST, TerminalStatus.INACTIVE);
+        when(transactionRepository.findByUserIdAndIdempotencyKey(USER_ID, KEY)).thenReturn(Optional.empty());
+
+        assertThatThrownBy(() -> service.pay(USER_ID, KEY, new PaymentRequest(CARD_ID, TERMINAL_ID)))
+                .isInstanceOf(BusinessRuleException.class);
+
+        assertThat(wallet.getBalance()).isEqualByComparingTo("5000.00");
+        verify(transactionRepository, never()).saveAndFlush(any());
+    }
+
     private void setupPayment(Wallet wallet, boolean blocked, TerminalMode mode) {
+        setupPayment(wallet, blocked, mode, TerminalStatus.ACTIVE);
+    }
+
+    private void setupPayment(Wallet wallet, boolean blocked, TerminalMode mode, TerminalStatus status) {
         TransportCard card = new TransportCard(USER_ID, "fingerprint", "1234", CardType.MAIN);
-        Terminal terminal = new Terminal("TEST-CODE", "Test terminal", TransportType.BUS, TerminalStatus.ACTIVE, mode);
+        Terminal terminal = new Terminal("TEST-CODE", "Test terminal", TransportType.BUS, status, mode);
         setId(card, CARD_ID);
         setId(terminal, TERMINAL_ID);
         if (blocked) card.block();
@@ -147,7 +164,7 @@ class PaymentServiceTest {
         if (!blocked) {
             when(terminalRepository.findById(TERMINAL_ID)).thenReturn(Optional.of(terminal));
         }
-        if (!blocked && mode == TerminalMode.TEST) {
+        if (!blocked && status == TerminalStatus.ACTIVE && mode == TerminalMode.TEST) {
             when(tariffRepository.findCurrent(eq(TransportType.BUS), eq(TariffStatus.ACTIVE), any(Instant.class), any()))
                     .thenReturn(List.of(tariff));
         }

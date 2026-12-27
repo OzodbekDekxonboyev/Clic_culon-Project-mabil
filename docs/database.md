@@ -75,11 +75,11 @@ Index: UNIQUE `card_number_fingerprint`; `(user_id, status)`; partial UNIQUE `(u
 | Ustun | Tip | Null | Qoidalar/maqsad |
 |---|---|---:|---|
 | `id` | `UUID` | Yo‘q | PK |
-| `terminal_code` | `VARCHAR(50)` | Yo‘q | UNIQUE, operator/test terminal identifikatori |
+| `terminal_code` | `VARCHAR(40)` | Yo‘q | UNIQUE, operator/test terminal identifikatori |
 | `name` | `VARCHAR(120)` | Yo‘q | Bo‘sh emas |
 | `transport_type` | `VARCHAR(20)` | Yo‘q | CHECK: `BUS`, `METRO` |
 | `status` | `VARCHAR(20)` | Yo‘q | CHECK: `ACTIVE`, `INACTIVE`, `MAINTENANCE` |
-| `test_mode` | `BOOLEAN` | Yo‘q | Dev/test demo terminali `TRUE`; production demo seed yo‘q |
+| `mode` | `VARCHAR(20)` | Yo‘q | CHECK: `TEST`, `PRODUCTION`; MVP payment faqat `TEST`ni qabul qiladi |
 | `created_at` | `TIMESTAMPTZ` | Yo‘q | Default `CURRENT_TIMESTAMP` |
 | `updated_at` | `TIMESTAMPTZ` | Yo‘q | UTC |
 
@@ -90,7 +90,6 @@ Index: UNIQUE `terminal_code`; `(status, transport_type)`.
 | Ustun | Tip | Null | Qoidalar/maqsad |
 |---|---|---:|---|
 | `id` | `UUID` | Yo‘q | PK |
-| `code` | `VARCHAR(50)` | Yo‘q | UNIQUE, tarif kodi |
 | `name` | `VARCHAR(120)` | Yo‘q | Bo‘sh emas |
 | `transport_type` | `VARCHAR(20)` | Yo‘q | CHECK: `BUS`, `METRO` |
 | `amount` | `NUMERIC(19,2)` | Yo‘q | CHECK `amount > 0` va `amount = trunc(amount, 0)` |

@@ -1,7 +1,5 @@
 package uz.atto.wallet;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import uz.atto.common.error.BusinessConflictException;
@@ -9,7 +7,6 @@ import uz.atto.common.error.BusinessRuleException;
 import uz.atto.common.error.ResourceNotFoundException;
 import uz.atto.transaction.TransactionRecord;
 import uz.atto.transaction.TransactionRepository;
-import uz.atto.transaction.dto.TransactionPageResponse;
 import uz.atto.transaction.dto.TransactionSummary;
 import uz.atto.wallet.dto.TopUpRequest;
 import uz.atto.wallet.dto.WalletSummary;
@@ -75,21 +72,6 @@ public class TopUpService {
                 balanceAfter
         );
         return TransactionSummary.from(transactionRepository.saveAndFlush(transaction));
-    }
-
-    @Transactional(readOnly = true)
-    public TransactionPageResponse history(UUID userId, int page, int size) {
-        if (page < 0 || size < 1 || size > 100) {
-            throw new BusinessRuleException("Sahifalash parametrlari yaroqsiz (size 1–100 bo‘lishi kerak).");
-        }
-        Page<TransactionRecord> result = transactionRepository.findByUserIdOrderByOccurredAtDesc(userId, PageRequest.of(page, size));
-        return new TransactionPageResponse(
-                result.getContent().stream().map(TransactionSummary::from).toList(),
-                result.getNumber(),
-                result.getSize(),
-                result.getTotalElements(),
-                result.getTotalPages()
-        );
     }
 
     private String fingerprint(BigDecimal amount) {

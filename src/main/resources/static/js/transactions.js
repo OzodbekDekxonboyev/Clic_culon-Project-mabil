@@ -12,6 +12,9 @@
     list.setAttribute('aria-live', 'polite');
     const message = article.querySelector('p');
     if (message) message.hidden = true;
+    if (message?.previousElementSibling?.matches('span.material-symbols-outlined')) {
+      message.previousElementSibling.hidden = true;
+    }
     const emptyContainer = message?.closest('.rounded-md');
     if (emptyContainer) emptyContainer.hidden = true;
     const header = article.querySelector('header');

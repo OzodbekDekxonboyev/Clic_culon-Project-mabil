@@ -58,8 +58,14 @@
     const list = doc.createElement('div');
     list.className = 'flex flex-col gap-gutter-sm';
     list.setAttribute('aria-live', 'polite');
-    const emptyMessage = Array.from(article.querySelectorAll('p')).find((p) => p.textContent.includes('Kartalar ro‘yxati') || p.textContent.includes('Kartalar ro‘yxati bo‘sh'));
+    const emptyMessage = Array.from(article.querySelectorAll('p')).find((p) => {
+      const text = p.textContent.toLocaleLowerCase();
+      return text.includes('kartalar ro‘yxati') || text.includes('kartalari ro‘yxati');
+    });
     if (emptyMessage) emptyMessage.hidden = true;
+    if (emptyMessage?.previousElementSibling?.matches('span.material-symbols-outlined')) {
+      emptyMessage.previousElementSibling.hidden = true;
+    }
     const emptyContainer = emptyMessage?.closest('.rounded-md');
     if (emptyContainer) emptyContainer.hidden = true;
     if (header) header.after(form, list);

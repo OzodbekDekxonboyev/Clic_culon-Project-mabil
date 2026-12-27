@@ -24,7 +24,7 @@ Uchta beriladigan HTML prototipining dizaynini saqlagan holda ATTO’ning kengay
 # Technical Design
 
 ### Hozirgi holat
-Repo’da faqat oddiy `pom.xml` va `src/main/java/demo/uz/Main.java` IntelliJ starteri bor. Spring Boot, testlar, HTML, database, modulli qatlamlar yoki mavjud o‘xshash implementatsiya yo‘q; shu sabab yangi tuzilma yaratilib, Java 21 kabi mos LTS va Spring Boot/Maven dependency’lari tanlanadi.
+Repo Spring Boot 4.2.1 va Java 21 target’li modulli monolitga aylantirilgan; `uz.atto.AttoApplication` asosiy entrypoint, testlar, PostgreSQL/Flyway migration’lari, passenger static UI va `docs/` mavjud. `demo.uz.Main` faqat IntelliJ starteridan qolgan, Spring Boot Maven plugin esa `AttoApplication`ni asosiy klass deb belgilaydi.
 
 ### Asosiy qarorlar
 - **Arxitektura:** Spring Boot modulli monolit, paketlar biznes domeni bo‘yicha (`auth`, `user`, `wallet`, `card`, `payment`, `transaction`, `terminal`, `tariff`, `admin`, `statistics`, `audit`, `common`); har bir modul ichida controller/service/repository/entity/DTO chegaralari saqlanadi.

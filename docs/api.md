@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|
 | `GET` | `/api/v1/csrf` | Ommaviy | CSRF token/session cookie’ni boshlash | `200 { "token": "..." }` | `500` |
 | `POST` | `/api/v1/auth/register` | Ommaviy | `{firstName,lastName,phone,password,passwordConfirmation}`; server phone normalize qiladi | `201 UserSummary`; wallet 0 UZS yaratiladi; keyin alohida login qilinadi | `400` validation, `409` phone exists |
-| `POST` | `/api/v1/auth/login` | Ommaviy | `{phone,password}` | `200 {user:{id,firstName,lastName,role},csrfToken,mode:"MVP"}`; session ID rotate va yangi CSRF token | `400`, `401` generic invalid credentials, `429` rate limit |
+| `POST` | `/api/v1/auth/login` | Ommaviy | `{phone,password}` | `200 {user:{id,firstName,lastName,role},csrfToken,mode:"MVP"}`; session ID rotate va yangi CSRF token | `400`, `401` generic invalid credentials |
 | `POST` | `/api/v1/auth/logout` | Authenticated | Bo‘sh body; CSRF kerak | `204`; session invalidate | `401`, `403` CSRF |
 | `GET` | `/api/v1/users/me` | `PASSENGER`, `ADMIN` | Joriy profil | `200 UserSummary` | `401` |
 | `PATCH` | `/api/v1/users/me` | Authenticated | `{firstName?,lastName?}`; telefon/role o‘zgartirish bu endpoint’da yo‘q | Target; hozir implementatsiya qilinmagan | `400`, `401`, `403` |
@@ -25,7 +25,7 @@
 
 ## Passenger MVP endpointlari
 
-Hozirgi implementatsiya: `/wallet`, `/wallet/top-ups`, `/cards` (list/add/block/unblock/main) va `/transactions` ishlaydi. `GET /terminals` va `POST /payments` hali navbatdagi delivery bosqichida; admin jadvalidagi endpointlar target hujjatidir.
+Hozirgi implementatsiya: `/wallet`, `/wallet/top-ups`, `/cards` (list/add/block/unblock/main), `/terminals`, `/payments` va `/transactions` ishlaydi. Admin jadvalidagi endpointlar target hujjatidir.
 
 | Method | URL | Rol | Vazifa / request | Success | Asosiy xatolar |
 |---|---|---|---|---|---|
@@ -36,11 +36,11 @@ Hozirgi implementatsiya: `/wallet`, `/wallet/top-ups`, `/cards` (list/add/block/
 | `PATCH` | `/api/v1/cards/{id}/block` | `PASSENGER` | Faqat o‘z kartasini bloklash | `200 CardSummary` | `401`, `404` foreign card, `409` invalid transition |
 | `PATCH` | `/api/v1/cards/{id}/unblock` | `PASSENGER` | Faqat o‘z `BLOCKED` kartasini faollashtirish | `200 CardSummary` | `401`, `404` foreign card, `409` |
 | `PATCH` | `/api/v1/cards/{id}/main` | `PASSENGER` | O‘zining faol kartasini asosiy qilib belgilaydi; oldingi `MAIN` `RESERVE` bo‘ladi | `200 CardSummary` | `401`, `404`, `409` status/rule conflict |
-| `GET` | `/api/v1/terminals` | `PASSENGER` | Test terminal tanlash uchun faqat aktiv, test rejimidagi variantlar | `200 {items:[{id,name,transportType,mode:"TEST"}]}` | `401`, `503` seed yo‘q |
-| `POST` | `/api/v1/payments` | `PASSENGER` | `{cardId,terminalId}`; tarif/summa client’dan olinmaydi; `Idempotency-Key` kerak | `201 PaymentSummary` + yangi wallet; `mode:"TEST"` | `400`, `401`, `403`/generic `404`, `409` idempotency, `422` card/terminal/tariff/balance invalid |
+| `GET` | `/api/v1/terminals` | `PASSENGER` | Test terminal tanlash uchun faqat aktiv, `TEST` rejimidagi va amaldagi tarifi bor variantlar | `200 {items:[{id,name,transportType,mode:"TEST"}]}`; seed bo‘lmasa `items:[]` | `401` |
+| `POST` | `/api/v1/payments` | `PASSENGER` | `{cardId,terminalId}`; tarif/summa client’dan olinmaydi; `Idempotency-Key` kerak | `201 {transaction:TransactionSummary,wallet:WalletSummary,terminalName}`; `mode:"TEST"` | `400`, `401`, `403`/generic `404`, `409` idempotency, `422` card/terminal/tariff/balance invalid |
 | `GET` | `/api/v1/transactions` | `PASSENGER` | O‘z tarixi; hozir `page,size` pagination, type/date filter keyin | `200 Page<TransactionSummary>` | `401`, `422` invalid pagination |
 
-`CardSummary`: `{id, maskedNumber:"•••• 1234", status, type, createdAt}`. `TransactionSummary`: `{id,type,status,amount,currency,balanceBefore?,balanceAfter?,occurredAt,mode,card?,terminal?,failureCode?}`. Pul JSON’da string; float/double emas.
+`CardSummary`: `{id, maskedNumber:"•••• 1234", status, type, createdAt}`. `TransactionSummary`: `{id,type,status,amount,currency,balanceBefore?,balanceAfter?,cardId?,terminalId?,tariffId?,occurredAt,mode,failureCode?}`. `GET /transactions` `TransactionPageResponse` (`items,page,size,totalElements,totalPages`) qaytaradi. Pul JSON’da string; float/double emas.
 
 ## Target admin/statistics API — MVP’da implementatsiya qilinmaydi
 
@@ -69,7 +69,7 @@ Barcha API xatolari quyidagi yagona JSON shaklida; `details` maydoni faqat xavfs
 {
   "timestamp": "2026-01-01T10:00:00Z",
   "status": 422,
-  "code": "INSUFFICIENT_BALANCE",
+  "code": "BUSINESS_RULE_VIOLATION",
   "message": "Hamyon balansida mablag‘ yetarli emas.",
   "path": "/api/v1/payments",
   "requestId": "opaque-correlation-id",
@@ -77,7 +77,7 @@ Barcha API xatolari quyidagi yagona JSON shaklida; `details` maydoni faqat xavfs
 }
 ```
 
-HTTP mapping: `400` malformed/validation, `401` authentication talab etiladi yoki generic login failure, `403` CSRF/role, `404` resurs yo‘q (foreign ownership uchun ma’lumot oshkor qilmaslik maqsadida ham), `409` duplicate/idempotency conflict, `422` biznes qoidasi (blocked card, inactive terminal, insufficient balance, active tariff yo‘q), `429` rate limit, `500` sanitized internal error, `503` dependency/server unavailable. Error response’da stack trace, SQL, password/phone/card raw value, token yoki secret bo‘lmaydi.
+Hozirgi HTTP mapping: `400` malformed/validation, `401` authentication talab etiladi yoki generic login failure, `403` CSRF/role, `404` resurs yo‘q (foreign ownership uchun ma’lumot oshkor qilinmaydi), `409` duplicate/idempotency conflict, `422` biznes qoidasi (blocked card, inactive terminal, insufficient balance, active tariff yo‘q), `500` sanitized internal error. Rate limiting va `503` dependency handling production hardening ishlaridir. Error response’da stack trace, SQL, password/phone/card raw value, token yoki secret bo‘lmaydi.
 
 ## Top-up response misoli
 
@@ -86,9 +86,9 @@ HTTP mapping: `400` malformed/validation, `401` authentication talab etiladi yok
   "id": "8d5f09ec-6c90-4c50-93f5-b2b9ee247d4d",
   "type": "TOP_UP",
   "status": "SUCCESS",
-  "amount": "10000",
+  "amount": "10000.00",
   "currency": "UZS",
-  "balanceAfter": "10000",
+  "balanceAfter": "10000.00",
   "occurredAt": "2026-01-01T10:00:00Z",
   "mode": "TEST"
 }

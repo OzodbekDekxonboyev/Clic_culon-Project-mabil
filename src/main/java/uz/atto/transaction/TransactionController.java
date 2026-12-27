@@ -7,15 +7,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import uz.atto.auth.AttoUserPrincipal;
 import uz.atto.transaction.dto.TransactionPageResponse;
-import uz.atto.wallet.TopUpService;
 
 @RestController
 @RequestMapping("/api/v1/transactions")
 public class TransactionController {
-    private final TopUpService topUpService;
+    private final TransactionService transactionService;
 
-    public TransactionController(TopUpService topUpService) {
-        this.topUpService = topUpService;
+    public TransactionController(TransactionService transactionService) {
+        this.transactionService = transactionService;
     }
 
     @GetMapping
@@ -24,6 +23,6 @@ public class TransactionController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "20") int size
     ) {
-        return topUpService.history(principal.getId(), page, size);
+        return transactionService.history(principal.getId(), page, size);
     }
 }

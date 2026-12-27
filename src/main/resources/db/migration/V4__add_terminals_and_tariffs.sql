@@ -39,4 +39,9 @@ ALTER TABLE transactions
     ADD CONSTRAINT fk_transactions_terminal FOREIGN KEY (terminal_id) REFERENCES terminals (id) ON DELETE RESTRICT,
     ADD CONSTRAINT fk_transactions_tariff FOREIGN KEY (tariff_id) REFERENCES tariffs (id) ON DELETE RESTRICT;
 
+ALTER TABLE transactions
+    ADD CONSTRAINT ck_transactions_payment_refs CHECK (
+        type <> 'TRANSPORT_PAYMENT' OR (card_id IS NOT NULL AND terminal_id IS NOT NULL AND tariff_id IS NOT NULL)
+    );
+
 CREATE INDEX idx_transactions_terminal_occurred ON transactions (terminal_id, occurred_at DESC);

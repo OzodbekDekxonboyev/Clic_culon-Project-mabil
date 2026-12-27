@@ -4,7 +4,6 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.transaction.annotation.Transactional;
 import uz.atto.tariff.Tariff;
 import uz.atto.tariff.TariffRepository;
 import uz.atto.tariff.TariffStatus;
@@ -26,8 +25,7 @@ public class DevTestDataSeeder {
         return args -> seed(terminalRepository, tariffRepository);
     }
 
-    @Transactional
-    void seed(TerminalRepository terminalRepository, TariffRepository tariffRepository) {
+    private void seed(TerminalRepository terminalRepository, TariffRepository tariffRepository) {
         List.of(
                 new TerminalSeed("ATTO-TEST-BUS-001", "Test avtobus terminali", TransportType.BUS),
                 new TerminalSeed("ATTO-TEST-METRO-001", "Test metro terminali", TransportType.METRO)

@@ -105,6 +105,9 @@
       button.before(amountInput);
     }
     amountInput.disabled = false;
+    const mobileDescription = Array.from(formArticle.querySelectorAll('p'))
+      .find((paragraph) => paragraph.textContent.includes('/api/v1/wallet/top-ups'));
+    if (mobileDescription) mobileDescription.textContent = 'Faqat TEST/SIMULYATSIYA: haqiqiy bank orqali pul yechilmaydi.';
     button.disabled = false;
     button.classList.remove('opacity-50', 'cursor-not-allowed');
     const text = button.querySelector('[data-design-text-token]');
@@ -149,5 +152,10 @@
     const doc = event.detail.document;
     loadWallet(doc).catch(() => {});
     setupTopUp(doc);
+  });
+
+  document.addEventListener('atto:screen-ready', (event) => {
+    if (event.detail.name !== 'passenger') return;
+    event.detail.document.addEventListener('atto:wallet-refresh', () => loadWallet(event.detail.document));
   });
 })();
